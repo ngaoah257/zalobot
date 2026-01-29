@@ -1,12 +1,11 @@
 export default async function handler(req, res) {
-    // Cho Zalo qua luôn, KHÔNG kiểm tra gì cả
     if (req.method !== "POST") {
         return res.status(200).send("OK");
     }
 
-    // LOG TOÀN BỘ BODY
+    // LOG TOÀN BỘ BODY ZALO GỬI SANG
     console.log("ZALO BODY:", JSON.stringify(req.body, null, 2));
 
-    // Trả 200 để Zalo không retry
+    // LUÔN trả 200 để Zalo không retry
     return res.status(200).json({ ok: true });
 }
